@@ -68,4 +68,4 @@ CS student at SMU building at the intersection of low-level logic, hardware, cyb
 
 ---
 
-<sub>`GND` · Open to hackathon teams, hardware/security side projects, and coffee chats — <a href="mailto:maxleong32@gmail.com">email</a> or <a href="https://max-portfolio-sandy.vercel.app/">portfolio</a>.</sub>
+<sub> Open to hackathon teams, hardware/security side projects, and coffee chats — <a href="mailto:maxleong32@gmail.com">email</a> or <a href="https://max-portfolio-sandy.vercel.app/">portfolio</a>.</sub>
