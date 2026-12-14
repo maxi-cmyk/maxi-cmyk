@@ -17,7 +17,7 @@ CS student at SMU building at the intersection of low-level logic, hardware, cyb
 
 ### Subsystems & Builds
 
-#### `BUS 01` · Signals & Hardware
+#### Signals & Hardware
 | Module | Function | Stack |
 |---|---|---|
 | [`music_LED`](https://github.com/maxi-cmyk/music_LED) · [live](https://musicled-webpage.vercel.app) | Custom radix-2 FFT on an ESP32 driving an RGB LED by frequency band, streamed over Web Serial to a 7-stage walkthrough | `C++` `ESP32` `Web Serial` `JS` |
@@ -25,14 +25,14 @@ CS student at SMU building at the intersection of low-level logic, hardware, cyb
 | [`conway_game_of_life`](https://github.com/maxi-cmyk/conway_game_of_life) | Bit-packed toroidal 32×8 Game of Life on ESP32 + MAX7219 LED matrix, streamed over SSE to a React telemetry dashboard | `C++` `ESP32` `MAX7219` `SSE` `React` |
 | [`sentinel`](https://github.com/maxi-cmyk/sentinel) | Dual-ESP32 PIR trigger + ESP32-CAM that pauses QVGA MJPEG live streaming to flash-capture VGA stills on motion | `C++` `ESP32-CAM` `Blynk` `MJPEG` |
 
-#### `BUS 02` · Systems & Security
+#### Systems & Security
 | Module | Function | Stack |
 |---|---|---|
 | [`homelab`](https://github.com/maxi-cmyk/homelab) | Unrooted Android zero-trust node (Immich, Caddy, Tailscale, loopback port-probe monitor) + ESP32 L3 packet-tap MitM lab | `Python` `C++` `ESP32` `Tailscale` `WireGuard` |
 | [`timing-attack-lab`](https://github.com/maxi-cmyk/timing-attack-lab) | Reproducible localhost timing side-channel lab comparing early-exit vs. constant-time verification in Python and C | `Python` `Flask` `C` `hmac` |
 | [`network_sniffer`](https://github.com/maxi-cmyk/network_sniffer) | Real-time packet capture and protocol telemetry streamed from Scapy through FastAPI WebSockets to Next.js | `Python` `Scapy` `FastAPI` `WebSockets` `Next.js` |
 
-#### `BUS 03` · Applied AI & Products
+#### Applied AI & Products
 | Module | Function | Verification | Stack |
 |---|---|---|---|
 | [`it'sPEAK`](https://github.com/maxi-cmyk/it-sPeak) | Rehearsal coach scoring pace, pitch, filler words, posture, and eye contact via async media pipeline | **2nd / 15** · SMU HEAP 2026 (w/ Huawei) | `FastAPI` `Celery` `Redis` `MediaPipe` `OpenAI` |
@@ -40,7 +40,7 @@ CS student at SMU building at the intersection of low-level logic, hardware, cyb
 | [`Echo`](https://github.com/maxi-cmyk/echo) | Adaptive memory companion for dementia care with local LLaVA drafting, caregiver review gate, and voice narration | **Best Freshmen** · iNTUition 2026 | `Next.js` `Supabase` `PostgreSQL` `LLaVA` `ElevenLabs` |
 
 <details>
-<summary><code>AUX</code> · Additional prototypes & hackathon builds</summary>
+<summary>Additional prototypes & hackathon builds</summary>
 
 - [`epicenter`](https://github.com/maxi-cmyk/epicenter) — Clinic workflow & reviewed document assistant (`FastAPI`, `Next.js`, `Supabase`, `Clerk`, `OpenAI`)
 - [`cekcek`](https://github.com/maxi-cmyk/cekcek) — Household energy & grid forecast dashboard (`FastAPI`, `Next.js`, `ClickHouse`)
