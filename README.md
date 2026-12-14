@@ -8,16 +8,16 @@ CS student at SMU building at the intersection of low-level logic, hardware, cyb
 
 ---
 
-### On the Bench
+### WIP
 - **[`homelab`](https://github.com/maxi-cmyk/homelab)** — Reusing an unrooted Android phone (S22 Ultra) as a zero-trust Immich + Tailscale private cloud (`edge-lab`, ~0.4–0.8 W unplugged), paired with a $5 ESP32 Rogue-AP MitM lab (`esp32-mitm`) empirically comparing plain LAN exposure (`233` cleartext HTTP hits) vs. WireGuard (`0` hits) and split-tunnel leaks.
 - **[`DAP-Echo`](https://github.com/maxi-cmyk/DAP-Echo)** *(in progress)* — Extended, 100% on-device evolution of `Echo`: privacy-first personalised reminiscence feed for people with dementia using Flutter, local TFLite vision encoders, and contextual bandits with zero cloud inference.
 - **[`timing-attack-lab`](https://github.com/maxi-cmyk/timing-attack-lab)** — Localhost side-channel lab showing how early-exit byte comparisons leak secrets vs. `hmac.compare_digest()` across Python and C servers.
 
 ---
 
-### Subsystems & Builds
+### What I've done
 
-#### Signals & Hardware
+#### Hardware projects
 | Module | Function | Stack |
 |---|---|---|
 | [`music_LED`](https://github.com/maxi-cmyk/music_LED) · [live](https://musicled-webpage.vercel.app) | Custom radix-2 FFT on an ESP32 driving an RGB LED by frequency band, streamed over Web Serial to a 7-stage walkthrough | `C++` `ESP32` `Web Serial` `JS` |
@@ -25,14 +25,14 @@ CS student at SMU building at the intersection of low-level logic, hardware, cyb
 | [`conway_game_of_life`](https://github.com/maxi-cmyk/conway_game_of_life) | Bit-packed toroidal 32×8 Game of Life on ESP32 + MAX7219 LED matrix, streamed over SSE to a React telemetry dashboard | `C++` `ESP32` `MAX7219` `SSE` `React` |
 | [`sentinel`](https://github.com/maxi-cmyk/sentinel) | Dual-ESP32 PIR trigger + ESP32-CAM that pauses QVGA MJPEG live streaming to flash-capture VGA stills on motion | `C++` `ESP32-CAM` `Blynk` `MJPEG` |
 
-#### Systems & Security
+#### Cybersecurity exploration
 | Module | Function | Stack |
 |---|---|---|
 | [`homelab`](https://github.com/maxi-cmyk/homelab) | Unrooted Android zero-trust node (Immich, Caddy, Tailscale, loopback port-probe monitor) + ESP32 L3 packet-tap MitM lab | `Python` `C++` `ESP32` `Tailscale` `WireGuard` |
 | [`timing-attack-lab`](https://github.com/maxi-cmyk/timing-attack-lab) | Reproducible localhost timing side-channel lab comparing early-exit vs. constant-time verification in Python and C | `Python` `Flask` `C` `hmac` |
 | [`network_sniffer`](https://github.com/maxi-cmyk/network_sniffer) | Real-time packet capture and protocol telemetry streamed from Scapy through FastAPI WebSockets to Next.js | `Python` `Scapy` `FastAPI` `WebSockets` `Next.js` |
 
-#### Applied AI & Products
+#### Applied AI Projects
 | Module | Function | Verification | Stack |
 |---|---|---|---|
 | [`it'sPEAK`](https://github.com/maxi-cmyk/it-sPeak) | Rehearsal coach scoring pace, pitch, filler words, posture, and eye contact via async media pipeline | **2nd / 15** · SMU HEAP 2026 (w/ Huawei) | `FastAPI` `Celery` `Redis` `MediaPipe` `OpenAI` |
@@ -57,7 +57,7 @@ CS student at SMU building at the intersection of low-level logic, hardware, cyb
 
 ---
 
-### Bill of Materials
+### Tech Stack 
 | Layer | Components |
 |---|---|
 | **Languages** | `Python` `C++` `C` `TypeScript` `JavaScript` `Dart` |
