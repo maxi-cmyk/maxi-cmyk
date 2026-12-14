@@ -1,117 +1,71 @@
-# hey, i'm max
+# Max Leong
 
-CS student building applied AI systems, real-time interfaces, and projects at the physical–digital boundary.
+`REV 2026.12` · `SMU CS` · `SINGAPORE` · `HW / SEC / AI`
 
-I like working with messy real-world signals—video, audio, network traffic, and sensor data—and turning them into tools that people can actually use.
+[Portfolio](https://max-portfolio-sandy.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/maxleongruisheng) · [Devpost](https://devpost.com/maxi-cmyk) · [maxleong32@gmail.com](mailto:maxleong32@gmail.com)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/maxleongruisheng)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:max.leong.2025@computing.smu.edu.sg)
-
----
-
-## Current focus
-
-- Building **applied AI products** with computer vision, audio analysis, and useful user feedback.
-- Designing **real-time systems** with streaming data, asynchronous processing, and responsive interfaces.
-- Exploring **physical–digital interaction and signal processing** through ESP32s, sensors, FFTs, and visual interfaces.
-- Digging into **low-level security**, including how timing leaks information in real code.
-- Strengthening practical full-stack engineering with **React, Next.js, FastAPI, TypeScript, Python, and Supabase**.
+CS student at SMU building at the intersection of low-level logic, hardware, cybersecurity, and applied AI. I like taking messy real-world signals—audio, video, network traffic, and sensor data—and turning them into working systems.
 
 ---
 
-## Projects
-
-### Hardware & signal processing
-
-| Project | Description |
-| --- | --- |
-| [Music LED](https://github.com/maxi-cmyk/music_LED) | A hardware-based linear-algebra teaching aid that turns sound into colour. A microphone captures 128-sample frames, a hand-written radix-2 FFT (alongside a direct DFT for comparison) splits them into three frequency bands, and an RGB LED shows their strength. A browser visualizer streams the live spectrum over USB and can freeze a single frame to trace every FFT stage against the DFT. ESP32 was used to showcase how hardware does processing in real time.|
-| [Conway's Game of Life Data Factory](https://github.com/maxi-cmyk/conway_game_of_life) | ESP32-powered Conway's Game of Life on a 32×8 LED matrix, streaming entropy and birth/death telemetry to a React dashboard. |
-| [ESP32 Asteroids](https://github.com/maxi-cmyk/asteriods) | A breadboard Asteroids arcade game on an ESP32 with a 128×64 OLED, joystick controls, PWM sound effects, persistent high scores, adaptive difficulty, and an AI-driven attract mode. |
-
-### Systems & security
-
-| Project | Description |
-| --- | --- |
-| [Timing Attack Lab](https://github.com/maxi-cmyk/timing-attack-lab) | A localhost-only lab showing how early-exit byte comparisons leak a secret through response time. A Flask login server with a vulnerable compare is attacked byte by byte, ranking all 256 candidates per position with mean, median, and trimmed-mean scoring over repeated samples. The same experiments are then rerun against a constant-time fix and a C server over a shared TCP protocol. |
-| [Network Sniffer](https://github.com/maxi-cmyk/network_sniffer) | Real-time packet capture and telemetry dashboard built with Scapy, FastAPI, WebSockets, and Next.js. |
-
-### Interactive software & computer vision
-
-| Project | Description |
-| --- | --- |
-| [Shiftwork](https://github.com/maxi-cmyk/shifting_work) | A desktop productivity app built around a six-speed manual gearbox. Tasks are assigned to gears, then worked through with an H-pattern shifter to make pace feel deliberate and physical. |
-| [Hologram AR](https://github.com/maxi-cmyk/hologram_AR) | Real-time webcam AR using MediaPipe hand tracking for interactive overlays, gesture-triggered effects, and spatial interaction. |
-| [anti\_brainrot](https://github.com/maxi-cmyk/anti_brainrot) | Webcam focus monitor using face-landmark tracking to detect phone distraction and trigger interventions. |
+### On the Bench
+- **[`homelab`](https://github.com/maxi-cmyk/homelab)** — Reusing an unrooted Android phone (S22 Ultra) as a zero-trust Immich + Tailscale private cloud (`edge-lab`, ~0.4–0.8 W unplugged), paired with a $5 ESP32 Rogue-AP MitM lab (`esp32-mitm`) empirically comparing plain LAN exposure (`233` cleartext HTTP hits) vs. WireGuard (`0` hits) and split-tunnel leaks.
+- **[`DAP-Echo`](https://github.com/maxi-cmyk/DAP-Echo)** *(in progress)* — Extended, 100% on-device evolution of `Echo`: privacy-first personalised reminiscence feed for people with dementia using Flutter, local TFLite vision encoders, and contextual bandits with zero cloud inference.
+- **[`timing-attack-lab`](https://github.com/maxi-cmyk/timing-attack-lab)** — Localhost side-channel lab showing how early-exit byte comparisons leak secrets vs. `hmac.compare_digest()` across Python and C servers.
 
 ---
 
-## Hackathons
+### Subsystems & Builds
 
-[View my Devpost profile →](https://devpost.com/maxi-cmyk)
+#### `BUS 01` · Signals & Hardware
+| Module | Function | Stack |
+|---|---|---|
+| [`music_LED`](https://github.com/maxi-cmyk/music_LED) · [live](https://musicled-webpage.vercel.app) | Custom radix-2 FFT on an ESP32 driving an RGB LED by frequency band, streamed over Web Serial to a 7-stage walkthrough | `C++` `ESP32` `Web Serial` `JS` |
+| [`asteroids`](https://github.com/maxi-cmyk/asteroids) | One C++ gameplay core compiled for both an ESP32 handheld (128×64 OLED) and a WebAssembly browser canvas with Gamepad support | `C++` `ESP32` `WebAssembly` `Canvas` |
+| [`conway_game_of_life`](https://github.com/maxi-cmyk/conway_game_of_life) | Bit-packed toroidal 32×8 Game of Life on ESP32 + MAX7219 LED matrix, streamed over SSE to a React telemetry dashboard | `C++` `ESP32` `MAX7219` `SSE` `React` |
+| [`sentinel`](https://github.com/maxi-cmyk/sentinel) | Dual-ESP32 PIR trigger + ESP32-CAM that pauses QVGA MJPEG live streaming to flash-capture VGA stills on motion | `C++` `ESP32-CAM` `Blynk` `MJPEG` |
 
-### Notable Wins
+#### `BUS 02` · Systems & Security
+| Module | Function | Stack |
+|---|---|---|
+| [`homelab`](https://github.com/maxi-cmyk/homelab) | Unrooted Android zero-trust node (Immich, Caddy, Tailscale, loopback port-probe monitor) + ESP32 L3 packet-tap MitM lab | `Python` `C++` `ESP32` `Tailscale` `WireGuard` |
+| [`timing-attack-lab`](https://github.com/maxi-cmyk/timing-attack-lab) | Reproducible localhost timing side-channel lab comparing early-exit vs. constant-time verification in Python and C | `Python` `Flask` `C` `hmac` |
+| [`network_sniffer`](https://github.com/maxi-cmyk/network_sniffer) | Real-time packet capture and protocol telemetry streamed from Scapy through FastAPI WebSockets to Next.js | `Python` `Scapy` `FastAPI` `WebSockets` `Next.js` |
 
-### [it'sPEAK](https://github.com/maxi-cmyk/it-sPeak)
+#### `BUS 03` · Applied AI & Products
+| Module | Function | Verification | Stack |
+|---|---|---|---|
+| [`it'sPEAK`](https://github.com/maxi-cmyk/it-sPeak) | Rehearsal coach scoring pace, pitch, filler words, posture, and eye contact via async media pipeline | **2nd / 15** · SMU HEAP 2026 (w/ Huawei) | `FastAPI` `Celery` `Redis` `MediaPipe` `OpenAI` |
+| [`cya`](https://github.com/maxi-cmyk/cya-techjam26) | Real vs. AI-generated image detector (CLIP ViT-L/14-336 intermediate layers) tested on JPEG, blur, and resize | **99.29%** held-out test (`140/141`) | `PyTorch` `CLIP` `FastAPI` `React` |
+| [`Echo`](https://github.com/maxi-cmyk/echo) | Adaptive memory companion for dementia care with local LLaVA drafting, caregiver review gate, and voice narration | **Best Freshmen** · iNTUition 2026 | `Next.js` `Supabase` `PostgreSQL` `LLaVA` `ElevenLabs` |
 
-**2nd Place · SMU .Hack Enrichment Application Programme (HEAP) Hackathon 2026**
+<details>
+<summary><code>AUX</code> · Additional prototypes & hackathon builds</summary>
 
-A private presentation-practice coach that turns a short recording into evidence-based feedback.
+- [`epicenter`](https://github.com/maxi-cmyk/epicenter) — Clinic workflow & reviewed document assistant (`FastAPI`, `Next.js`, `Supabase`, `Clerk`, `OpenAI`)
+- [`cekcek`](https://github.com/maxi-cmyk/cekcek) — Household energy & grid forecast dashboard (`FastAPI`, `Next.js`, `ClickHouse`)
+- [`lockingang`](https://github.com/maxi-cmyk/lockingang) — Desktop study planner & review app (`Electron`, `React`, `FastAPI`, `SQLite`)
+- [`shifting_work`](https://github.com/maxi-cmyk/shifting_work) — Desktop focus-session app (`Electron`, `TypeScript`, `Vite`)
+- [`hologram_AR`](https://github.com/maxi-cmyk/hologram_AR) — Gesture-driven AR prototype (`Python`, `MediaPipe`)
 
-it'sPEAK analyses observable delivery signals including pacing, pitch variation, filler words, pause quality, eye-contact proxy, posture, gesture range, and movement. Users can compare later rehearsals against a protected baseline to see measurable progress.
-
-`Python` `FastAPI` `Next.js` `MediaPipe` `Librosa` `Whisper` `Celery` `Redis` `Supabase`
-
-### [Echo](https://github.com/maxi-cmyk/echo)
-
-**Best Freshmen Award · iNTUition 2026**
-
-A reminiscence-therapy companion for people with dementia.
-
-Echo prioritises familiar memories over constant novelty and adapts its interactions to reduce overload during vulnerable moments.
-
-`TypeScript` `Next.js` `Supabase` `Computer Vision`
-
----
-
-## Languages & tools
-
-**Languages**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-
-**Frontend & product**
-
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Electron](https://img.shields.io/badge/Electron-191970?style=for-the-badge&logo=electron&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-
-**Backend & data**
-
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![Celery](https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![WebSockets](https://img.shields.io/badge/WebSockets-0A0A0A?style=for-the-badge&logoColor=white)
-
-**AI, audio & computer vision**
-
-![MediaPipe](https://img.shields.io/badge/MediaPipe-4285F4?style=for-the-badge&logo=google&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-27338E?style=for-the-badge&logo=opencv&logoColor=white)
-![Librosa](https://img.shields.io/badge/Librosa-F97316?style=for-the-badge&logoColor=white)
-![Whisper](https://img.shields.io/badge/Whisper-412991?style=for-the-badge&logo=openai&logoColor=white)
-
-**Hardware**
-
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white)
-![Blynk](https://img.shields.io/badge/Blynk-23C48E?style=for-the-badge&logo=blynk&logoColor=white)
+</details>
 
 ---
 
+### Policy & Leadership
+- **Law Associate (EXCO), SMU Legal Innovation & Technology Society** — Authored a [published policy paper](https://lit556.wixstudio.com/smulit/publications) examining agentic AI liability and indirect prompt injection under Singapore's Computer Misuse Act (CMA) and PDPA.
+
+---
+
+### Bill of Materials
+| Layer | Components |
+|---|---|
+| **Languages** | `Python` `C++` `C` `TypeScript` `JavaScript` `Dart` |
+| **Hardware & Protocols** | `ESP32` `ESP32-CAM` `MAX7219` `Web Serial` `WebSockets` `SSE` `WebAssembly` `Tailscale / WireGuard` |
+| **Backend & Data** | `FastAPI` `Celery` `Redis` `PostgreSQL` `Supabase` `ClickHouse` `SQLite` `Railway` |
+| **Frontend & Mobile** | `React` `Next.js` `Flutter` `Electron` `Vite` |
+| **AI & Vision** | `PyTorch` `CLIP` `TFLite` `MediaPipe` `OpenAI` `LLaVA` `YOLOv8` `ElevenLabs` |
+
+---
+
+<sub>`GND` · Open to hackathon teams, hardware/security side projects, and coffee chats — <a href="mailto:maxleong32@gmail.com">email</a> or <a href="https://max-portfolio-sandy.vercel.app/">portfolio</a>.</sub>
