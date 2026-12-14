@@ -1,6 +1,6 @@
 # Max Leong
 
-`REV 2026.12` · `SMU CS` · `SINGAPORE` · `HW / SEC / AI`
+`SMU CS` · `SINGAPORE` · `HARDWWARE / CYBERSECURITY / AI`
 
 [Portfolio](https://max-portfolio-sandy.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/maxleongruisheng) · [Devpost](https://devpost.com/maxi-cmyk) · [maxleong32@gmail.com](mailto:maxleong32@gmail.com)
 
